@@ -8,33 +8,33 @@ import javax.swing.table.AbstractTableModel;
 
 public class EquipoTableModel extends AbstractTableModel {
 
-    // Columnas que se mostraran en la tabla
+ 
     private String[] columnas = {
         "Nombre", "Ciudad", "Fundacion", "Logo"
     };
 
-    // Lista donde guardamos los equipos
+   
     private List<Equipo> equipos = new ArrayList<>();
 
-    // Devuelve el numero de filas
+ 
     @Override
     public int getRowCount() {
         return equipos.size();
     }
 
-    // Devuelve el numero de columnas
+ 
     @Override
     public int getColumnCount() {
         return columnas.length;
     }
 
-    // Devuelve el nombre de cada columna
+
     @Override
     public String getColumnName(int columna) {
         return columnas[columna];
     }
 
-    // Devuelve el valor que se muestra en cada celda
+ 
     @Override
     public Object getValueAt(int fila, int columna) {
 
@@ -64,7 +64,7 @@ public class EquipoTableModel extends AbstractTableModel {
         }
     }
 
-    // Sustituye la lista de equipos
+
     public void setDatos(List<Equipo> datos) {
 
         if (datos == null) {
