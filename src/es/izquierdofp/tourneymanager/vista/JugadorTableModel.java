@@ -14,19 +14,17 @@ package es.izquierdofp.tourneymanager.vista;
 import es.izquierdofp.tourneymanager.modelo.Jugador;
 import es.izquierdofp.tourneymanager.modelo.Rol;
 import java.util.ArrayList;
-import java.util.HashMap;
 import java.util.List;
-import java.util.Map;
 import javax.swing.table.AbstractTableModel;
 
 public class JugadorTableModel extends AbstractTableModel {
 
-    private List<Jugador> jugadores = new ArrayList<>();
-    private Map<Integer, String> nombresRoles = new HashMap<>();
-
-    private final String[] columnas = {
+    private String[] columnas = {
         "Nick", "Nombre", "Rol", "Edad"
     };
+
+    private List<Jugador> jugadores = new ArrayList<>();
+    private List<Rol> roles = new ArrayList<>();
 
     @Override
     public int getRowCount() {
@@ -53,11 +51,16 @@ public class JugadorTableModel extends AbstractTableModel {
             case 1:
                 return jugador.getNombre();
             case 2:
-                return nombresRoles.getOrDefault(jugador.getRolId(), "Sin rol");
+                for (Rol rol : roles) {
+                    if (rol.getId() == jugador.getRolId()) {
+                        return rol.getNombre();
+                    }
+                }
+                return "Sin rol";
             case 3:
                 return jugador.getEdad();
             default:
-                return null;
+                return "";
         }
     }
 
@@ -71,13 +74,11 @@ public class JugadorTableModel extends AbstractTableModel {
         fireTableDataChanged();
     }
 
-    public void setRoles(List<Rol> roles) {
-        nombresRoles.clear();
-
-        if (roles != null) {
-            for (Rol rol : roles) {
-                nombresRoles.put(rol.getId(), rol.getNombre());
-            }
+    public void setRoles(List<Rol> datos) {
+        if (datos == null) {
+            roles = new ArrayList<>();
+        } else {
+            roles = new ArrayList<>(datos);
         }
 
         fireTableDataChanged();

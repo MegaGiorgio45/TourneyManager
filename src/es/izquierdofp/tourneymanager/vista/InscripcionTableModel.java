@@ -43,6 +43,14 @@ public class InscripcionTableModel extends AbstractTableModel {
     }
 
     @Override
+    public Class<?> getColumnClass(int columna) {
+        if (columna == 2) {
+            return Integer.class;
+        }
+        return String.class;
+    }
+
+    @Override
     public Object getValueAt(int fila, int columna) {
 
         Inscripcion inscripcion = inscripciones.get(fila);
@@ -66,9 +74,7 @@ public class InscripcionTableModel extends AbstractTableModel {
                 return "Torneo no encontrado";
 
             case 2:
-                if (inscripcion.getPosicion() == null) {
-                    return "Pendiente";
-                }
+                // si es null el renderer pone "Sin jugar"
                 return inscripcion.getPosicion();
 
             default:
