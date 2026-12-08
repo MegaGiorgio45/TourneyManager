@@ -35,6 +35,15 @@ public class TorneoTableModel extends AbstractTableModel {
         return columnas[columna];
     }
 
+    // para que el premio se ordene como numero y no como texto
+    @Override
+    public Class<?> getColumnClass(int columna) {
+        if (columna == 3) {
+            return Double.class;
+        }
+        return String.class;
+    }
+
     @Override
     public Object getValueAt(int fila, int columna) {
 
