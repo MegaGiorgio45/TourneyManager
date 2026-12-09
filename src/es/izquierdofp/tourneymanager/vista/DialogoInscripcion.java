@@ -49,6 +49,8 @@ public class DialogoInscripcion extends javax.swing.JDialog {
         for (Torneo t : torneos) {
             cbTorneo.addItem(t.getNombre() + " (" + t.getFecha() + ")");
         }
+        pack();
+        setLocationRelativeTo(getParent());
     }
 
     public void setInscripcion(Inscripcion i) {

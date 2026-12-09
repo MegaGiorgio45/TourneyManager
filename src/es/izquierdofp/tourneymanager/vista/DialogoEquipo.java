@@ -6,6 +6,7 @@ package es.izquierdofp.tourneymanager.vista;
 
 import es.izquierdofp.tourneymanager.modelo.Equipo;
 import javax.swing.JOptionPane;
+import javax.swing.JSpinner;
 import javax.swing.SpinnerNumberModel;
 
 /**
@@ -27,6 +28,7 @@ public class DialogoEquipo extends javax.swing.JDialog {
         initComponents();
         // valor inicial, minimo, maximo y paso
         spFundacion.setModel(new SpinnerNumberModel(2020, 1990, 2100, 1));
+        spFundacion.setEditor(new JSpinner.NumberEditor(spFundacion, "#"));
         setLocationRelativeTo(parent);
     }
 
