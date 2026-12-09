@@ -110,3 +110,89 @@ Los dos archivos se descargan de la **[Release v1.0](https://github.com/MegaGior
 
 El JAR y la versión instalada usan la misma base de datos (está explicado en el apartado 6), así que da igual con cuál lo abras, los datos son los mismos.
 
+## 5. Uso rápido
+
+La ventana principal tiene tres pestañas: **Equipos**, **Torneos** e **Inscripciones**. Abajo hay una barra donde se ve cuántos equipos y jugadores hay, el total de premios, la hora y qué ha pasado con la última acción.
+
+**Buscar.** En cada pestaña hay un campo de búsqueda que va filtrando la tabla según escribes. Da igual mayúsculas o minúsculas.
+
+**Crear, editar y eliminar.** Funciona sobre la pestaña en la que estés, y se puede hacer de varias formas:
+
+| Acción | Botón | Menú | Atajo |
+|---|---|---|---|
+| Nuevo | Nuevo / Nueva inscripción | Edición → Nuevo | `Ctrl+N` |
+| Editar | Editar | Edición → Editar | `Ctrl+E` |
+| Eliminar | Eliminar | Edición → Eliminar | `Supr` |
+
+También vale con clic derecho sobre una fila. Antes de borrar siempre pide confirmación. Ojo: si borras un equipo se borran también sus jugadores e inscripciones, y si borras un torneo, sus inscripciones.
+
+**Jugadores.** En Equipos, al seleccionar un equipo aparecen sus jugadores debajo, y con **Añadir**, **Editar** y **Quitar** se gestiona la plantilla. Como mucho puede haber 7 jugadores por equipo.
+
+**Inscripciones.** Con **Nueva inscripción** se apunta un equipo a un torneo. La posición se puede dejar vacía hasta que se juegue el torneo. Si el torneo ya tiene 16 equipos, o si esa posición ya la tiene otro equipo, la aplicación avisa.
+
+**Colores.** En Torneos, los que ya se han jugado salen en gris, los de los próximos 7 días en naranja y el resto en verde. En Inscripciones, los tres primeros puestos salen en oro, plata y bronce.
+
+**Juegos y roles.** Desde **Edición → Juegos y roles...** se pueden añadir, cambiar de nombre o borrar. Si alguno está en uso no deja borrarlo. Los cambios aparecen directamente en los desplegables de los formularios.
+
+**Clasificación y ranking.** Está en **Ver → Clasificación y ranking**, o en el botón **Clasificación** de la pestaña Inscripciones. Hay dos pestañas:
+- **Clasificación del torneo**: eliges el torneo y salen los equipos ordenados por posición, con el podio en colores.
+- **Ranking global**: los puntos de toda la temporada. El primero se lleva 10, el segundo 6, el tercero 4 y los demás 1.
+
+**Exportar a CSV.** Con **Archivo → Exportar a CSV...** (`Ctrl+S`) se guarda la tabla de la pestaña activa en un `.csv` para abrirlo con Excel o LibreOffice. Si no pones la extensión, la añade sola.
+
+**Tema.** En **Ver** se puede cambiar entre tema claro y oscuro sin reiniciar.
+
+**Salir.** **Archivo → Salir** (`Ctrl+Q`) o cerrando la ventana.
+
+## 7. Métodos de empaquetado
+
+| Método | Qué es | Ventajas | Inconvenientes | Cuándo usarlo |
+|---|---|---|---|---|
+| **JAR normal** | El `.jar` que saca NetBeans con Clean and Build. Solo lleva nuestras clases; las librerías van aparte en `lib/`. | Ocupa muy poco y no hay que configurar nada. | Hace falta Java. Si copias el `.jar` sin `lib/`, da `ClassNotFoundException` y no arranca. | Mientras desarrollas, o para alguien que ya tiene Java y no le importa copiar la carpeta entera. |
+| **JAR con dependencias** (*fat JAR*) | Un solo `.jar` con nuestras clases y las de FlatLaf y sqlite-jdbc. Lo generamos con el objetivo `-post-jar` del `build.xml`. | Un único archivo que va en Windows, Linux y macOS, con doble clic o `java -jar`. | Sigue necesitando Java 21. No crea accesos directos ni tiene desinstalador. | Para gente con Java instalado (otros programadores, los profesores) o si hay que usarlo en varios sistemas. |
+| **Imagen de aplicación** (`jpackage --type app-image`) | Una carpeta con un `.exe` lanzador, nuestro JAR y un Java propio. | No necesita Java instalado. Se puede meter en un `.zip` y usar sin instalar. | Ocupa bastante (unos 165 MB). No sale en el menú Inicio ni en Configuración. Solo funciona en el sistema donde se generó. | Como versión portable (en un pendrive, por ejemplo) o como paso previo para el instalador. |
+| **Instalador nativo** (jpackage `--type exe`/`msi`, o app-image + Inno Setup) | Un `.exe` o `.msi` con asistente que copia la imagen de aplicación al equipo. Nosotros lo hicimos con Inno Setup. | Es lo que espera cualquier usuario: asistente en español, menú Inicio, acceso directo, desinstalador y sin necesidad de Java. | Es lo que más ocupa (unos 47 MB el instalador y 165 MB ya instalado). Hay que hacer uno para cada sistema operativo. Sin firma, Windows muestra el aviso de SmartScreen. | Para dárselo a usuarios finales, como la junta del club, que no tienen por qué saber qué es Java. |
+
+## 8. Estructura del paquete de instalación
+
+Lo que copia el instalador es la imagen de aplicación que genera `jpackage --type app-image`. Este es el árbol (sacado con `tree /F /A` y recortado):
+
+```
+TourneyManager
+|   TourneyManager.exe
+|
++---app
+|       .jpackage.xml
+|       TourneyManager-1.0.jar
+|       TourneyManager.cfg
+|
+\---runtime
+    |   release
+    |
+    +---bin
+    |   |   java.dll
+    |   |   jli.dll
+    |   |   ...
+    |   \---server
+    |           jvm.dll
+    +---conf
+    |   ...
+    +---legal
+    |   ...
+    \---lib
+        |   modules
+        |   ...
+```
+
+- **`TourneyManager.exe`** es el lanzador que genera jpackage, con nuestro icono. En realidad no contiene la aplicación: lo que hace es leer `app\TourneyManager.cfg`, arrancar la máquina virtual que hay en `runtime\` y decirle qué JAR y qué clase ejecutar.
+- **`app\`** es la aplicación:
+  - `TourneyManager-1.0.jar`, el mismo JAR con dependencias de la Release.
+  - `TourneyManager.cfg`, la configuración del lanzador, con el classpath y la clase principal (`es.izquierdofp.tourneymanager.Main`).
+- **`runtime\`** es el Java que va incluido. Lo crea jpackage con jlink a partir de nuestro JDK 21, y por eso no hace falta tener Java instalado. Tiene la estructura normal de un JRE: `bin\` (la JVM y sus DLL), `conf\`, `legal\` (licencias), `lib\` (los módulos, en el archivo `modules`) y `release` con la versión. No lo recortamos con `--add-modules`, así que lleva más módulos de los que usamos, y por eso la instalación ocupa unos 165 MB.
+
+El instalador de Inno Setup copia toda esta carpeta en:
+
+- `C:\Program Files\TourneyManager\` si se instala para todos los usuarios.
+- `C:\Users\<usuario>\AppData\Local\Programs\TourneyManager\` si se instala solo para el usuario actual.
+
+Además crea los accesos del menú Inicio (y el del escritorio si se marcó) y registra la aplicación en Configuración → Aplicaciones. La base de datos no va en el paquete, la crea la aplicación en la carpeta del usuario la primera vez que se abre (apartado 6).
