@@ -6,6 +6,7 @@ package es.izquierdofp.tourneymanager.vista;
 
 import es.izquierdofp.tourneymanager.modelo.Equipo;
 import javax.swing.JOptionPane;
+import javax.swing.SpinnerNumberModel;
 
 /**
  *
@@ -24,6 +25,8 @@ public class DialogoEquipo extends javax.swing.JDialog {
     public DialogoEquipo(java.awt.Frame parent, boolean modal) {
         super(parent, modal);
         initComponents();
+        // valor inicial, minimo, maximo y paso
+        spFundacion.setModel(new SpinnerNumberModel(2020, 1990, 2100, 1));
         setLocationRelativeTo(parent);
     }
 
@@ -32,7 +35,7 @@ public class DialogoEquipo extends javax.swing.JDialog {
         id = e.getId();
         txtNombre.setText(e.getNombre());
         txtCiudad.setText(e.getCiudad());
-        txtFundacion.setText(String.valueOf(e.getFundacion()));
+        spFundacion.setValue(e.getFundacion());
         rutaLogo = e.getLogo();
         mostrarLogo();
         setTitle("Editar equipo");
@@ -71,7 +74,7 @@ public class DialogoEquipo extends javax.swing.JDialog {
         lblCiudad = new javax.swing.JLabel();
         txtCiudad = new javax.swing.JTextField();
         lblFundacion = new javax.swing.JLabel();
-        txtFundacion = new javax.swing.JTextField();
+        spFundacion = new javax.swing.JSpinner();
         lblTextoLogo = new javax.swing.JLabel();
         btnElegirLogo = new javax.swing.JButton();
         lblLogo = new javax.swing.JLabel();
@@ -97,7 +100,7 @@ public class DialogoEquipo extends javax.swing.JDialog {
 
         lblFundacion.setText("Año de fundación:");
         panelDatos.add(lblFundacion);
-        panelDatos.add(txtFundacion);
+        panelDatos.add(spFundacion);
 
         lblTextoLogo.setText("Logo:");
         panelDatos.add(lblTextoLogo);
@@ -161,18 +164,8 @@ public class DialogoEquipo extends javax.swing.JDialog {
             return;
         }
 
-        int fundacion;
-        try {
-            fundacion = Integer.parseInt(txtFundacion.getText().trim());
-        } catch (NumberFormatException e) {
-            JOptionPane.showMessageDialog(this, "El año de fundación tiene que ser un número");
-            return;
-        }
-
-        if (fundacion < 1990 || fundacion > 2100) {
-            JOptionPane.showMessageDialog(this, "El año tiene que estar entre 1990 y 2100");
-            return;
-        }
+        // el spinner ya no deja salir del rango 1990-2100
+        int fundacion = (Integer) spFundacion.getValue();
 
         equipo = new Equipo(id, nombre, ciudad, fundacion, rutaLogo);
         guardado = true;
@@ -236,8 +229,8 @@ public class DialogoEquipo extends javax.swing.JDialog {
     private javax.swing.JLabel lblTextoLogo;
     private javax.swing.JPanel panelBotones;
     private javax.swing.JPanel panelDatos;
+    private javax.swing.JSpinner spFundacion;
     private javax.swing.JTextField txtCiudad;
-    private javax.swing.JTextField txtFundacion;
     private javax.swing.JTextField txtNombre;
     // End of variables declaration//GEN-END:variables
 }
