@@ -22,3 +22,12 @@ La aplicación está pensada para las dos personas de la junta que organizan la 
 | Jorge López Val | [@MegaGiorgio45](https://github.com/MegaGiorgio45) |
 | Fabricio Cáceres | [@fabriciocaceres422](https://github.com/fabriciocaceres422) |
 
+## 3. Requisitos del sistema
+
+| | Instalador | JAR |
+|---|---|---|
+| Sistema operativo | Windows 10 u 11 (64 bits) | Cualquiera con Java 21 (nosotros solo lo hemos probado en Windows) |
+| Java | No hace falta, el instalador ya lleva el suyo | Java 21 |
+| Espacio en disco | Unos 170 MB | Unos 15 MB |
+| Permisos | Administrador solo si se instala para todos los usuarios | Ninguno |
+
