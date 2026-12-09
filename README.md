@@ -144,6 +144,69 @@ También vale con clic derecho sobre una fila. Antes de borrar siempre pide conf
 
 **Salir.** **Archivo → Salir** (`Ctrl+Q`) o cerrando la ventana.
 
+## 6. Configuración y administración
+
+### Base de datos
+
+Los datos van en un archivo SQLite dentro de la carpeta del usuario:
+
+```
+C:\Users\<usuario>\.tourneymanager\tourneymanager.db
+```
+
+En macOS y Linux (usando el JAR) está en `~/.tourneymanager/tourneymanager.db`.
+
+No la hemos puesto en la carpeta de instalación porque en *Archivos de programa* un usuario normal no tiene permisos de escritura. La consecuencia es que cada usuario de Windows tiene sus propios datos.
+
+Para llegar a la carpeta rápido, escribe `%USERPROFILE%\.tourneymanager` en la barra del Explorador. Como empieza por punto a veces no se ve navegando, pero con la ruta se abre sin problema.
+
+### Primer arranque
+
+Si no existe la base de datos, la aplicación la crea al arrancar con datos de prueba: 5 juegos, 4 roles, 8 equipos (32 jugadores), 6 torneos y 23 inscripciones. Las fechas de los torneos se calculan a partir del día en que se crea, para que siempre haya torneos pasados, próximos y futuros y se vean los tres colores.
+
+### Configuración
+
+- El tema se cambia en el menú Ver. Al abrir la aplicación siempre sale en claro.
+- Los juegos y roles se editan en Edición → Juegos y roles...
+
+No hay ningún archivo de configuración y la ruta de la base de datos no se puede cambiar.
+
+### Copia de seguridad
+
+Cierra TourneyManager y copia `tourneymanager.db` donde quieras, por ejemplo a un pendrive como `tourneymanager-2026-12-09.db`.
+
+Con PowerShell:
+
+```powershell
+Copy-Item "$HOME\.tourneymanager\tourneymanager.db" "D:\copias\tourneymanager-$(Get-Date -Format yyyy-MM-dd).db"
+```
+
+Es importante cerrar antes la aplicación, si no el archivo se puede copiar a medias.
+
+### Restaurar
+
+1. Cierra TourneyManager.
+2. Copia tu copia de seguridad en `C:\Users\<usuario>\.tourneymanager\` con el nombre `tourneymanager.db` (sustituyendo el que ya hay).
+3. Abre la aplicación.
+
+### Empezar de cero
+
+Con la aplicación cerrada, borra `tourneymanager.db` (o mejor renómbralo, por si acaso). La próxima vez que la abras se crea otra vez con los datos de prueba.
+
+### Desinstalar
+
+Antes de nada, cierra TourneyManager. Si la aplicación está abierta, el desinstalador no puede borrar el `.exe` ni las DLL de Java y se quedan en la carpeta.
+
+Se puede desde **Configuración → Aplicaciones → Aplicaciones instaladas → TourneyManager → Desinstalar** o desde **Menú Inicio → TourneyManager → Desinstalar TourneyManager**.
+
+![Desinstalar desde Configuración](capturas/desinstalar.png)
+
+El desinstalador borra la carpeta de instalación (el lanzador, `app\` y `runtime\`), pero **la base de datos se queda**. Después de desinstalar, `tourneymanager.db` sigue en `C:\Users\<usuario>\.tourneymanager\`:
+
+![La base de datos sigue después de desinstalar](capturas/bd-tras-desinstalar.png)
+
+Esto pasa porque el desinstalador solo quita lo que copió el instalador, y la base de datos la crea la propia aplicación al arrancar por primera vez. Viene bien si luego se reinstala, porque los datos siguen ahí. Si quieres borrarlo todo, elimina también a mano la carpeta `C:\Users\<usuario>\.tourneymanager`.
+
 ## 7. Métodos de empaquetado
 
 | Método | Qué es | Ventajas | Inconvenientes | Cuándo usarlo |
