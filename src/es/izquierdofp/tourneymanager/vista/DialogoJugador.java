@@ -10,6 +10,7 @@ import es.izquierdofp.tourneymanager.modelo.Rol;
 import java.util.ArrayList;
 import java.util.List;
 import javax.swing.JOptionPane;
+import javax.swing.SpinnerNumberModel;
 
 /**
  *
@@ -29,6 +30,7 @@ public class DialogoJugador extends javax.swing.JDialog {
     public DialogoJugador(java.awt.Frame parent, boolean modal) {
         super(parent, modal);
         initComponents();
+        spEdad.setModel(new SpinnerNumberModel(18, 14, 60, 1));
         setLocationRelativeTo(parent);
     }
 
@@ -51,7 +53,7 @@ public class DialogoJugador extends javax.swing.JDialog {
         id = j.getId();
         txtNick.setText(j.getNick());
         txtNombre.setText(j.getNombre());
-        txtEdad.setText(String.valueOf(j.getEdad()));
+        spEdad.setValue(j.getEdad());
 
         for (int i = 0; i < roles.size(); i++) {
             if (roles.get(i).getId() == j.getRolId()) {
@@ -86,7 +88,7 @@ public class DialogoJugador extends javax.swing.JDialog {
         lblNombre = new javax.swing.JLabel();
         txtNombre = new javax.swing.JTextField();
         lblEdad = new javax.swing.JLabel();
-        txtEdad = new javax.swing.JTextField();
+        spEdad = new javax.swing.JSpinner();
         lblRol = new javax.swing.JLabel();
         cbRol = new javax.swing.JComboBox<>();
         panelBotones = new javax.swing.JPanel();
@@ -117,7 +119,7 @@ public class DialogoJugador extends javax.swing.JDialog {
 
         lblEdad.setText("Edad:");
         panelDatos.add(lblEdad);
-        panelDatos.add(txtEdad);
+        panelDatos.add(spEdad);
 
         lblRol.setText("Rol:");
         panelDatos.add(lblRol);
@@ -161,18 +163,7 @@ public class DialogoJugador extends javax.swing.JDialog {
             return;
         }
 
-        int edad;
-        try {
-            edad = Integer.parseInt(txtEdad.getText().trim());
-        } catch (NumberFormatException e) {
-            JOptionPane.showMessageDialog(this, "La edad tiene que ser un número");
-            return;
-        }
-
-        if (edad < 14 || edad > 60) {
-            JOptionPane.showMessageDialog(this, "La edad tiene que estar entre 14 y 60 años");
-            return;
-        }
+        int edad = (Integer) spEdad.getValue();
 
         if (cbRol.getSelectedIndex() <= 0) {
             JOptionPane.showMessageDialog(this, "Tienes que elegir un rol");
@@ -202,7 +193,7 @@ public class DialogoJugador extends javax.swing.JDialog {
     private javax.swing.JLabel lblTextoEquipo;
     private javax.swing.JPanel panelBotones;
     private javax.swing.JPanel panelDatos;
-    private javax.swing.JTextField txtEdad;
+    private javax.swing.JSpinner spEdad;
     private javax.swing.JTextField txtNick;
     private javax.swing.JTextField txtNombre;
     // End of variables declaration//GEN-END:variables
