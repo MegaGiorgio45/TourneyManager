@@ -1,5 +1,7 @@
 # Registro de uso de IA
 
+Las entradas 1 a 9 son de Jorge López Val (capa de datos y distribución). La parte de Fabricio Cáceres (interfaz) va al final.
+
 - **Herramienta utilizada:** Claude (Anthropic).
 
 ---
@@ -244,6 +246,42 @@ Es solo informativa. Comprobé que lo que dice es cierto: el JAR funciona con Ja
 
 ---
 
+# Parte de Fabricio Cáceres
+
+En esta parte explico para qué usé la IA en mi parte del proyecto (interfaz gráfica). Uso Claude como ayuda, no como sustituto. El código lo he escrito y lo he probado yo.
+
+## B2 · Ventana principal
+
+Aquí usé la IA como consultora. Le pregunté cosas concretas, no le pedí que hiciera la ventana entera.
+
+Para qué la usé:
+
+- Buscar botones y componentes concretos de Swing (por ejemplo, qué componente usar para cada cosa en la ventana y en sus pestañas).
+- Entender mejor cómo debe funcionar cada pantalla: la ordenación y búsqueda en tiempo real, la barra de estado, los menús con atajos, el menú contextual y el maestro-detalle de Equipos y Jugadores.
+- Resolver errores que me salían al compilar o al ejecutar. Le pasaba el mensaje de error y el trozo de código, y me explicaba la causa.
+
+Lo que hice yo: diseñar la ventana, escribir `VentanaPrincipal`, los `AbstractTableModel` y el cambio de tema claro y oscuro, y probar que todo funcionaba.
+
+## B3 · Diálogos
+
+Aquí solo le pedí asesoría. Le consulté dudas sobre cómo plantear los diálogos (equipo con logo y vista previa, torneo, inscripción, catálogos, validaciones, clasificación y ranking global). El código lo escribí yo.
+
+## B4 · Personalización
+
+Aquí sí me apoyé más en la IA, pero primero investigué por mi cuenta (documentación de Java y ejemplos). Después le pregunté cómo hacer lo que pedía la actividad:
+
+- Renderer de colores para las tablas, incluidos los colores de las fechas de torneos y el oro, plata y bronce del ranking.
+- Cómo usar `Timer` en Swing.
+- Cómo usar `SwingWorker` para que la ventana no se quede congelada en tareas largas.
+
+Me explicó cómo funciona cada uno y yo lo adapté al proyecto.
+
+## Conclusión de Fabricio
+
+La IA me sirvió para resolver dudas y errores, y para encontrar el camino en B4. Todo lo que ha entrado en el proyecto lo he revisado y probado yo antes de subirlo.
+
+---
+
 ## 10. Redacción de este archivo
 
-El texto de este `IA.md` lo redactó Claude.
+El texto de las entradas 1 a 9 lo redactó Claude. La parte de Fabricio estaba antes en un archivo aparte (`IaFrabricio.md`); Claude la unió a este archivo y quitó lo que no correspondía a su trabajo (la distribución y los apartados del README, que hizo Jorge).
