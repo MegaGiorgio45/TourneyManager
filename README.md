@@ -22,6 +22,39 @@ La aplicación está pensada para las dos personas de la junta que organizan la 
 | Jorge López Val | [@MegaGiorgio45](https://github.com/MegaGiorgio45) |
 | Fabricio Cáceres | [@fabriciocaceres422](https://github.com/fabriciocaceres422) |
 
+## 2. Capturas de la aplicación
+
+### Ventana principal
+
+Así se ve la ventana al abrirla, con el tema claro y con el oscuro.
+
+![Tema claro](capturas/10-ventana-tema-claro.png)
+![Tema oscuro](capturas/11-ventana-tema-oscuro.png)
+
+### Pestañas de torneos e inscripciones
+
+En Torneos se ven los colores según la fecha, y en Inscripciones el podio en oro, plata y bronce.
+
+![Torneos](capturas/12-pestana-torneos.png)
+![Inscripciones](capturas/13-pestana-inscripciones.png)
+
+### Diálogos
+
+Los formularios para crear y editar equipos, torneos, jugadores e inscripciones, y el de juegos y roles.
+
+![Equipo](capturas/14-dialogo-equipo.png)
+![Torneo](capturas/15-dialogo-torneo.png)
+![Jugador](capturas/16-dialogo-jugador.png)
+![Inscripción](capturas/17-dialogo-inscripcion.png)
+![Juegos y roles](capturas/18-dialogo-catalogos.png)
+
+### Clasificación y ranking
+
+La clasificación de un torneo concreto y el ranking con los puntos de toda la temporada.
+
+![Clasificación de un torneo](capturas/19-clasificacion.png)
+![Ranking global](capturas/20-ranking-global.png)
+
 ## 3. Requisitos del sistema
 
 | | Instalador | JAR |
